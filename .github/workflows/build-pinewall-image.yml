@@ -2,9 +2,7 @@
 name: build-pinewall-image
 
 on:
-  # Allow manual triggers
   workflow_dispatch:
-  # Run only on pushes that change the site's content
   push:
   # Run every Saturday at 05:55
   schedule:
@@ -40,6 +38,9 @@ jobs:
           sops -d pk-priv.key.age > pk-priv.key
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}  # Import age key so we can sign the package
+
+      - name: Download built pinewall-kernel from my build repo
+        run: bash scripts/kernel.sh
 
       - name: Build initramfs
         run: |

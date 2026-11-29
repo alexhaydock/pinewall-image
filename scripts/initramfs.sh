@@ -20,10 +20,6 @@ echo "Build dir: ${build_tmp}"
 ##apko build-cpio --lockfile apko.lock image.yaml ${build_tmp}/initramfs
 apko build-cpio pinewall.yaml ${build_tmp}/initramfs
 
-# Extract just the kernel from image so we can build it into UKI
-cpio -D ${build_tmp} -id "boot/vmlinuz-lts" < ${build_tmp}/initramfs
-cp -f ${build_tmp}/boot/vmlinuz-lts output/vmlinuz-lts
-
 # Compress initramfs with_initramfs.zstd
 # (Without doing this we seemingly can't boot the UKI in QEMU using
 # the -kernel argument)

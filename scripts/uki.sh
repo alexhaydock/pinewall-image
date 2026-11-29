@@ -5,7 +5,7 @@ set -euo pipefail
 ukify build \
     --output "output/${BUILDNAME}_uki.efi" \
     --cmdline "rdinit=/sbin/init" \
-    --linux "output/vmlinuz-lts" \
+    --linux "output/vmlinux" \
     --initrd "output/${BUILDNAME}_initramfs.zst" \
     --secureboot-private-key="keys/db-priv.pem" \
     --secureboot-certificate="keys/db-cert.pem" \
