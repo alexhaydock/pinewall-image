@@ -37,10 +37,6 @@ paths:
     type: symlink
     source: ../../init.d/klogd
     permissions: 0o755
-  - path: /etc/runlevels/boot/modules
-    type: symlink
-    source: ../../init.d/modules
-    permissions: 0o755
   - path: /etc/runlevels/boot/networking
     type: symlink
     source: ../../init.d/networking
