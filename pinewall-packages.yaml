@@ -10,7 +10,7 @@ contents:
     - bird
     - bird-openrc
     - ca-certificates
-    - chrony
+    - chrony-nts
     - chrony-openrc
     - conntrack-tools
     - corerad
