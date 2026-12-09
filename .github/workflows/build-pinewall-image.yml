@@ -55,7 +55,7 @@ jobs:
         run: |
           podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt docker.io/library/alpine \
           sh -c \
-          'apk --no-cache add cpio sloci-image syft && \
+          'apk --no-cache add cpio fakeroot sloci-image syft && \
           sh /opt/scripts/sbom.sh'
 
       - name: Build UKI

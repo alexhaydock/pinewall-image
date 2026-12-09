@@ -12,8 +12,8 @@ trap 'rm -rf "${extract_tmp}" "${oci_tmp}"' EXIT
 echo "Extracted cpio dir:" "${extract_tmp}"
 echo "OCI dir:" "${oci_tmp}"
 
-# Extract cpio initramfs
-cpio -idmv -D "${extract_tmp}" < "output/${BUILDNAME}_initramfs"
+# Extract cpio initramfs (using fakeroot so we don't fail with mknod errors)
+fakeroot -- cpio -idmv -D "${extract_tmp}" < "output/${BUILDNAME}_initramfs"
 
 # Repack cpio as an OCI container
 # (generates better results when we feed an OCI to Syft rather than a raw directory tree)
