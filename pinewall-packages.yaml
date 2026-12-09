@@ -10,8 +10,6 @@ contents:
     - bird
     - bird-openrc
     - ca-certificates
-    - chrony-nts
-    - chrony-openrc
     - conntrack-tools
     - corerad
     - corerad-openrc
@@ -34,8 +32,6 @@ contents:
     - ppp-pppoe
     - prometheus-node-exporter
     - prometheus-node-exporter-openrc
-    - prometheus-unbound-exporter
-    - prometheus-unbound-exporter-openrc
     - rng-tools
     - rng-tools-openrc
     - tcpdump

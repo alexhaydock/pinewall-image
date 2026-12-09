@@ -75,10 +75,6 @@ paths:
     type: symlink
     source: ../../init.d/acpid
     permissions: 0o755
-  - path: /etc/runlevels/default/chronyd
-    type: symlink
-    source: ../../init.d/chronyd
-    permissions: 0o755
   - path: /etc/runlevels/default/crond
     type: symlink
     source: ../../init.d/crond
@@ -86,4 +82,8 @@ paths:
   - path: /etc/runlevels/default/local
     type: symlink
     source: ../../init.d/local
+    permissions: 0o755
+  - path: /etc/runlevels/default/ntpd
+    type: symlink
+    source: ../../init.d/ntpd
     permissions: 0o755
