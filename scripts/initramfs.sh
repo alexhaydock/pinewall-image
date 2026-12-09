@@ -17,10 +17,9 @@ echo "Build dir: ${build_tmp}"
 # image, but there's an undocumented `build-cpio` command in
 # apko that we can use to do this more robustly:
 # https://github.com/chainguard-dev/apko/pull/1177
-##apko build-cpio --lockfile apko.lock image.yaml ${build_tmp}/initramfs
-apko build-cpio pinewall.yaml "${build_tmp}/initramfs"
+apko build-cpio pinewall.yaml "output/${BUILDNAME}_initramfs"
 
 # Compress initramfs with_initramfs.zstd
 # (Without doing this we seemingly can't boot the UKI in QEMU using
 # the -kernel argument)
-zstd -f -19 "${build_tmp}/initramfs" -o "output/${BUILDNAME}_initramfs.zst"
+zstd -f -19 "output/${BUILDNAME}_initramfs" -o "output/${BUILDNAME}_initramfs.zst"
