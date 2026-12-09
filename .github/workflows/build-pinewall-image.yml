@@ -42,12 +42,21 @@ jobs:
       - name: Download built pinewall-kernel from my build repo
         run: bash scripts/kernel.sh
 
+      # ADR: Use Wolfi here as it ships faster apko updates
       - name: Build initramfs
         run: |
           podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt cgr.dev/chainguard/wolfi-base \
           sh -c \
-          'apk --no-cache add apko cpio sloci-image syft systemd-ukify zstd && \
+          'apk --no-cache add apko cpio systemd-ukify zstd && \
           sh /opt/scripts/initramfs.sh'
+
+      # ADR: Use Alpine here as it ships sloci-image
+      - name: Generate CycloneDX SBOM
+        run: |
+          podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt docker.io/library/alpine \
+          sh -c \
+          'apk --no-cache add cpio sloci-image syft && \
+          sh /opt/scripts/sbom.sh'
 
       - name: Build UKI
         run: |
@@ -56,6 +65,7 @@ jobs:
           'apk --no-cache add apko sbsigntool ukify && \
           sh /opt/scripts/uki.sh'
 
+      # ADR: Use Fedora here as it ships virt-firmware
       - name: Build blank vars store
         run: |
           podman run --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt registry.fedoraproject.org/fedora \

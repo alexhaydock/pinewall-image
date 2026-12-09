@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Create extraction dir
+extract_tmp="$(mktemp -d)"
+
+# Ensure cleanup if the process exits
+trap 'rm -rf "${extract_tmp}"' EXIT
+
+# DEBUG: echo status
+echo "Extracted cpio dir:" "${extract_tmp}"
+
+# Extract cpio initramfs
+cpio -idmv -D "${extract_tmp}" < "${build_tmp}/initramfs"
+
+# Repack cpio as an OCI container
+# (generates better results when we feed an OCI to Syft rather than a raw directory tree)
+(
+    cd ${build_tmp}
+    sloci-image --tar --entrypoint /sbin/init "${extract_tmp}" "oci:${BUILDNAME}"
+)
+
+# Feed OCI to Syft to generate a CycloneDX SBOM
+syft ${build_tmp}/oci-${BUILDNAME}-x86_64-linux.oci-image.tar \
+    --from oci-archive \
+    -o cyclonedx-json=output/${BUILDNAME}_sbom.json
