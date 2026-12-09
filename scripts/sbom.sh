@@ -19,13 +19,9 @@ fakeroot -- cpio -idmv -D "${extract_tmp}" < "output/${BUILDNAME}_initramfs"
 # (generates better results when we feed an OCI to Syft rather than a raw directory tree)
 (
     cd ${oci_tmp}
-    sloci-image --tar --entrypoint /sbin/init "${extract_tmp}" "oci:${BUILDNAME}"
+    sloci-image --entrypoint /sbin/init "${extract_tmp}" "oci:${BUILDNAME}"
 )
 
-# DEBUG: Check contents of $oci_tmp
-ls -lah "${oci_tmp}"
-
 # Feed OCI to Syft to generate a CycloneDX SBOM
-syft ${oci_tmp}/oci-${BUILDNAME}-x86_64-linux.oci-image.tar \
-    --from oci-archive \
+syft "oci-dir:${oci_tmp}/oci" \
     -o cyclonedx-json=output/${BUILDNAME}_sbom.json
