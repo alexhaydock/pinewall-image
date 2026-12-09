@@ -46,7 +46,7 @@ jobs:
         run: |
           podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt cgr.dev/chainguard/wolfi-base \
           sh -c \
-          'apk --no-cache add apko cpio systemd-ukify zstd && \
+          'apk --no-cache add apko cpio sloci-image syft systemd-ukify zstd && \
           sh /opt/scripts/initramfs.sh'
 
       - name: Build UKI
@@ -69,5 +69,6 @@ jobs:
           tag_name: ${{ env.BUILDNAME }}
           name: Release ${{ env.BUILDNAME }}
           files: |
+            output/pinewall-*_sbom.json
             output/pinewall-*_uki.efi
             output/pinewall-*_vars.json
