@@ -22,6 +22,9 @@ fakeroot -- cpio -idmv -D "${extract_tmp}" < "output/${BUILDNAME}_initramfs"
     sloci-image --tar --entrypoint /sbin/init "${extract_tmp}" "oci:${BUILDNAME}"
 )
 
+# DEBUG: Check contents of $oci_tmp
+ls -lah "${oci_tmp}"
+
 # Feed OCI to Syft to generate a CycloneDX SBOM
 syft ${oci_tmp}/oci-${BUILDNAME}-x86_64-linux.oci-image.tar \
     --from oci-archive \
