@@ -7,8 +7,6 @@ accounts:
       gid: 501
     - groupname: klogd
       gid: 502
-    - groupname: chrony
-      gid: 503
     - groupname: corerad
       gid: 504
     - groupname: messagebus
@@ -29,9 +27,6 @@ accounts:
       shell: /sbin/nologin
     - username: klogd
       uid: 502
-      shell: /sbin/nologin
-    - username: chrony
-      uid: 503
       shell: /sbin/nologin
     - username: corerad
       uid: 504
