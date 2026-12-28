@@ -22,7 +22,7 @@ age-keygen -o ~/age-pinewall.key
 sops --encrypt --age age1wsrmfmhtsvfcdkq503ed32cmhluqgpw4g0hpe426dpyw43hk3y2sxgn890 --output keys/db-priv.pem.age keys/db-priv.pem
 sops --encrypt --age age1wsrmfmhtsvfcdkq503ed32cmhluqgpw4g0hpe426dpyw43hk3y2sxgn890 --output keys/pk-priv.key.age keys/pk-priv.key
 
-# Remove the unencrypted melange.rsa keyfile
+# Remove the unencrypted Secure Boot keys
 rm -v keys/db-priv.pem keys/pk-priv.key
 
 # Now, we can find the `AGE-SECRET-KEY-` string from the age keyfile

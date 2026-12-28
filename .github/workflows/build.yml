@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  build_image:
+  build:
     name: Build Pinewall image
     runs-on: ubuntu-26.04
     steps:
@@ -73,12 +73,22 @@ jobs:
           'dnf install -y python3-virt-firmware && \
           sh /opt/scripts/efivars.sh'
 
-      - name: Push image as a GitHub Release
+      # Create a draft release before publishing so we can use immutable releases
+      # Remember to tick `Enable release immutability` in the repo settings
+      - name: Create draft release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.BUILDNAME }}
           name: Release ${{ env.BUILDNAME }}
+          fail_on_unmatched_files: true
+          draft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             output/pinewall-*_sbom.json
             output/pinewall-*_uki.efi
             output/pinewall-*_vars.json
+
+      - name: Publish draft release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.BUILDNAME }}
