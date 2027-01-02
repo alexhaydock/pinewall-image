@@ -41,10 +41,6 @@ paths:
     type: symlink
     source: ../../init.d/networking
     permissions: 0o755
-  - path: /etc/runlevels/boot/rngd
-    type: symlink
-    source: ../../init.d/rngd
-    permissions: 0o755
   - path: /etc/runlevels/boot/sysctl
     type: symlink
     source: ../../init.d/sysctl

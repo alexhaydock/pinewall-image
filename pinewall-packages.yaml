@@ -27,8 +27,6 @@ contents:
     - ppp-pppoe
     - prometheus-node-exporter
     - prometheus-node-exporter-openrc
-    - rng-tools
-    - rng-tools-openrc
     - tcpdump
     - tzdata
     - ulogd

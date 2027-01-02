@@ -15,8 +15,6 @@ accounts:
       gid: 506
     - groupname: prometheus
       gid: 507
-    - groupname: rngd
-      gid: 508
     - groupname: unbound
       gid: 509
     - groupname: bird
@@ -39,9 +37,6 @@ accounts:
       shell: /sbin/nologin
     - username: prometheus
       uid: 507
-      shell: /sbin/nologin
-    - username: rngd
-      uid: 508
       shell: /sbin/nologin
     - username: unbound
       uid: 509
